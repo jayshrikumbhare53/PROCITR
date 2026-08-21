@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Future Skill Intelligence & Career Recommendation System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #222;
+        }
+
+        /* Navbar */
+        nav {
+            background: #111827;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        nav ul li a:hover {
+            color: #38bdf8;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 8%;
+            background: linear-gradient(135deg, #0f172a, #1e3a8a);
+            color: white;
+        }
+
+        .hero-text {
+            max-width: 600px;
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h1 span {
+            color: #38bdf8;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #dbeafe;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 25px;
+            background: #38bdf8;
+            color: #082f49;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .btn:hover {
+            background: white;
+        }
+
+        .hero-card {
+            width: 380px;
+            padding: 30px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-card h2 {
+            color: #38bdf8;
+            margin-bottom: 20px;
+        }
+
+        .score {
+            font-size: 55px;
+            font-weight: bold;
+            color: #22c55e;
+            margin: 15px 0;
+        }
+
+        .progress {
+            width: 100%;
+            height: 10px;
+            background: #334155;
+            border-radius: 10px;
+        }
+
+        .progress-bar {
+            width: 82%;
+            height: 10px;
+            background: #22c55e;
+            border-radius: 10px;
+        }
+
+        /* Common Section */
+        section {
+            padding: 70px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-size: 35px;
+            color: #111827;
+        }
+
+        .section-title p {
+            margin-top: 10px;
+            color: #64748b;
+        }
+
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 10px;
+            color: #1e3a8a;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        /* Recommendation */
+        .recommendation {
+            background: #e0f2fe;
+        }
+
+        .form-box {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #38bdf8;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            background: #1e3a8a;
+            color: white;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #2563eb;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+        }
+
+        .stat-card h3 {
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        .stat-card p {
+            font-size: 30px;
+            font-weight: bold;
+            color: #1e3a8a;
+            margin-top: 10px;
+        }
+
+        /* About */
+        .about {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: #64748b;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .about-box {
+            flex: 1;
+            background: #111827;
+            color: white;
+            padding: 35px;
+            border-radius: 20px;
+        }
+
+        .about-box h3 {
+            color: #38bdf8;
+            margin-bottom: 20px;
+        }
+
+        .about-box ul {
+            line-height: 2;
+            padding-left: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background: #111827;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        footer span {
+            color: #38bdf8;
+        }
+
+        /* Responsive */
+        @media(max-width: 900px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .features {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .dashboard {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .about {
+                flex-direction: column;
+            }
+        }
+
+        @media(max-width: 600px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 12px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero-text h1 {
+                font-size: 35px;
+            }
+
+            .features,
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav>
+    <div class="logo">AI FutureSkill</div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#recommend">Career AI</a></li>
+        <li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#about">About</a></li>
+    </ul>
+</nav>
+
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+
+    <div class="hero-text">
+        <h1>
+            AI Future Skill Intelligence
+            <span>& Career Recommendation System</span>
+        </h1>
+
+        <p>
+            Discover your ideal career path using Artificial Intelligence.
+            Analyze your skills, interests and academic profile to identify
+            future-ready careers and skill gaps.
+        </p>
+
+        <a href="#recommend" class="btn">Get Career Recommendation</a>
+        <a href="#features" class="btn">Explore Features</a>
+    </div>
+
+
+    <div class="hero-card">
+        <h2>AI Career Readiness</h2>
+
+        <p>Your Current Career Score</p>
+
+        <div class="score">82%</div>
+
+        <div class="progress">
+            <div class="progress-bar"></div>
+        </div>
+
+        <br>
+
+        <p>Recommended Career:</p>
+        <h3>AI / ML Engineer</h3>
+    </div>
+
+</section>
+
+
+<!-- Features -->
+<section id="features">
+
+    <div class="section-title">
+        <h2>AI-Powered Features</h2>
+        <p>Smart tools to help students build their future career</p>
+    </div>
+
+    <div class="features">
+
+        <div class="feature-card">
+            <div class="icon">🤖</div>
+            <h3>AI Career Recommendation</h3>
+            <p>
+                AI analyzes your skills, interests and academic profile
+                to recommend suitable career paths.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">📊</div>
+            <h3>Career Readiness Score</h3>
+            <p>
+                Get an intelligent score from 0 to 100 based on your
+                current skills and academic performance.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">🎯</div>
+            <h3>Skill Gap Analysis</h3>
+            <p>
+                Identify the important skills you are missing for
+                your selected career.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">🚀</div>
+            <h3>Future Skills</h3>
+            <p>
+                Discover trending technologies such as AI, ML,
+                Cloud Computing, Cybersecurity and Data Science.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">📚</div>
+            <h3>Learning Roadmap</h3>
+            <p>
+                Get a personalized learning roadmap for 3, 6 or
+                12 months.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">💼</div>
+            <h3>Project & Internship</h3>
+            <p>
+                Receive project ideas, internship suggestions and
+                certification recommendations.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Career Recommendation -->
+<section class="recommendation" id="recommend">
+
+    <div class="section-title">
+        <h2>Find Your Career</h2>
+        <p>Enter your profile and get an AI-based recommendation</p>
+    </div>
+
+    <div class="form-box">
+
+        <form onsubmit="recommendCareer(event)">
+
+            <div class="form-group">
+                <label>Student Name</label>
+                <input type="text" id="name" placeholder="Enter your name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Branch</label>
+
+                <select id="branch" required>
+                    <option value="">Select Branch</option>
+                    <option>Computer Engineering</option>
+                    <option>Information Technology</option>
+                    <option>AI & ML</option>
+                    <option>Electronics Engineering</option>
+                    <option>Mechanical Engineering</option>
+                    <option>Civil Engineering</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>CGPA</label>
+                <input type="number" id="cgpa"
+                       min="0" max="10" step="0.1"
+                       placeholder="Enter CGPA" required>
+            </div>
+
+            <div class="form-group">
+                <label>Skills</label>
+                <input type="text" id="skills"
+                       placeholder="Example: Python, SQL, HTML, ML"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Career Interest</label>
+
+                <select id="interest" required>
+                    <option value="">Select Interest</option>
+                    <option>Artificial Intelligence</option>
+                    <option>Machine Learning</option>
+                    <option>Data Science</option>
+                    <option>Cybersecurity</option>
+                    <option>Cloud Computing</option>
+                    <option>Web Development</option>
+                    <option>Software Development</option>
+                </select>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                🔍 Get AI Career Recommendation
+            </button>
+
+        </form>
+
+        <div id="result" style="
+            margin-top:25px;
+            padding:20px;
+            background:#f0fdf4;
+            border-radius:10px;
+            display:none;
+        "></div>
+
+    </div>
+
+</section>
+
+
+<!-- Dashboard -->
+<section id="dashboard">
+
+    <div class="section-title">
+        <h2>Student AI Dashboard</h2>
+        <p>Overview of your career intelligence</p>
+    </div>
+
+    <div class="dashboard">
+
+        <div class="stat-card">
+            <h3>Career Score</h3>
+            <p>82%</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Skills</h3>
+            <p>12</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Skill Gap</h3>
+            <p>4</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Placement Probability</h3>
+            <p>78%</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- About -->
+<section id="about">
+
+    <div class="about">
+
+        <div class="about-text">
+            <h2>About Our System</h2>
+
+            <p>
+                AI Future Skill Intelligence & Career Recommendation
+                System is an AI-based platform designed to help students
+                make better career decisions.
+            </p>
+
+            <p>
+                The system analyzes academic performance, skills,
+                interests and career requirements to provide
+                personalized career recommendations.
+            </p>
+
+            <p>
+                It also identifies skill gaps and provides a roadmap
+                to develop future-ready technical skills.
+            </p>
+        </div>
+
+        <div class="about-box">
+            <h3>Technologies Used</h3>
+
+            <ul>
+                <li>Artificial Intelligence</li>
+                <li>Machine Learning</li>
+                <li>Python</li>
+                <li>Flask</li>
+                <li>MySQL</li>
+                <li>HTML & CSS</li>
+                <li>JavaScript</li>
+                <li>Data Science</li>
+            </ul>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Footer -->
+<footer>
+    <p>
+        © 2026 <span>AI Future Skill Intelligence & Career Recommendation System</span>
+    </p>
+</footer>
+
+
+<script>
+
+function recommendCareer(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let interest = document.getElementById("interest").value;
+    let cgpa = parseFloat(document.getElementById("cgpa").value);
+
+    let career = interest;
+
+    if (interest === "Artificial Intelligence") {
+        career = "AI / ML Engineer";
+    }
+    else if (interest === "Machine Learning") {
+        career = "Machine Learning Engineer";
+    }
+    else if (interest === "Data Science") {
+        career = "Data Scientist";
+    }
+    else if (interest === "Cybersecurity") {
+        career = "Cybersecurity Analyst";
+    }
+    else if (interest === "Cloud Computing") {
+        career = "Cloud Engineer";
+    }
+    else if (interest === "Web Development") {
+        career = "Full Stack Web Developer";
+    }
+    else if (interest === "Software Development") {
+        career = "Software Developer";
+    }
+
+    let score = Math.round((cgpa / 10) * 100);
+
+    let result = document.getElementById("result");
+
+    result.style.display = "block";
+
+    result.innerHTML = `
+        <h3>🤖 AI Recommendation Result</h3>
+        <br>
+        <p><strong>Student:</strong> ${name}</p>
+        <p><strong>Recommended Career:</strong> ${career}</p>
+        <p><strong>Career Readiness Score:</strong> ${score}%</p>
+        <br>
+        <p>
+            Based on your profile, you should focus on developing
+            skills related to <strong>${interest}</strong>.
+        </p>
+    `;
+}
+
+</script>
+
+</body>
+</html>
